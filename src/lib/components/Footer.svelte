@@ -89,7 +89,8 @@
 
     <div class="mt-16 flex flex-col gap-1 text-center text-sm text-muted-foreground">
       <p>© {new Date().getFullYear()} {COMPANY_NAME} All rights reserved.</p>
-      <p>Built in Toronto, Canada</p>
+      <!-- TEMP: location line hidden for now; restore with the current city if wanted -->
+      <!-- <p>Built in Toronto, Canada</p> -->
     </div>
   </div>
 </footer>
