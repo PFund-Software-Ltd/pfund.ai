@@ -24,6 +24,7 @@
     "auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "shiki": "^4.5.0"
   },
   "devDependencies": {

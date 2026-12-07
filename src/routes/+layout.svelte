@@ -6,8 +6,18 @@
 	import type { LayoutProps } from './$types';
   import Navbar from '#lib/components/Navbar.svelte';
   import Footer from '#lib/components/Footer.svelte';
+	import { dev } from '$app/env';
+	import { page } from '$app/state';
+	import { inject, pageview } from '@vercel/analytics';
 
 	let { children }: LayoutProps = $props();
+
+	// Vercel Web Analytics. Not using `@vercel/analytics/sveltekit`: it still imports
+	// `$app/stores`, which SvelteKit 3 removed. Same logic, rebuilt on `$app/state`.
+	inject({ mode: dev ? 'development' : 'production', framework: 'sveltekit', disableAutoTrack: true });
+	$effect(() => {
+		if (page.route.id) pageview({ route: page.route.id, path: page.url.pathname });
+	});
 </script>
 
 <svelte:head>
