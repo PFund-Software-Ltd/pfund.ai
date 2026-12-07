@@ -22,6 +22,11 @@ export const variables = defineEnvVars({
       "GitHub OAuth client ID. See [Better Auth GitHub provider](https://www.better-auth.com/docs/authentication/github).",
     schema: orEmpty,
   },
+  VERCEL_ENV: {
+    description:
+      "Set by Vercel: `production`, `preview` or `development`. Unset when running locally. See [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).",
+    schema: (value) => value, // optional: undefined outside Vercel
+  },
   GITHUB_CLIENT_SECRET: {
     description:
       "GitHub OAuth client secret. See [Better Auth GitHub provider](https://www.better-auth.com/docs/authentication/github).",
