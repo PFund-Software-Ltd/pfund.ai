@@ -6,6 +6,8 @@
   import Discord from "~icons/simple-icons/discord";
   import X from "~icons/simple-icons/x";
   import ChevronRight from "~icons/lucide/chevron-right";
+  import Bot from "~icons/lucide/bot";
+  import Plug from "~icons/lucide/plug";
   // TEMP: unused while the terminal CTA points to X; restore with the "star on GitHub" link when AlphaFund is public
   // import Star from "~icons/lucide/star";
   import Terminal from "./Terminal.svelte";
@@ -51,7 +53,13 @@
         The limit is in Hyperliquid's mint (their logo's droplet colour). TODO: placeholder sizes/colour
       -->
       <div class="flex flex-col gap-2">
-        <img src={alphafundLogo} alt="AlphaFund" class="h-28 w-auto self-start" />
+        <!-- launch status beside the logo, at the elephant's feet; -ml-4 cancels the image's empty right edge -->
+        <div class="flex items-end gap-2">
+          <img src={alphafundLogo} alt="AlphaFund" class="h-28 w-auto" />
+          {#if !ALPHAFUND_READY}
+            <span class="mb-2 -ml-4 animate-pulse text-lg font-medium text-muted-foreground">Coming soon</span>
+          {/if}
+        </div>
         <!-- grouped: the footnote hangs right under the main line, tighter than the gap to the logo -->
         <div class="flex flex-col gap-0.5">
           <p class="flex items-center gap-2 text-2xl font-semibold text-[#97fce4]">
@@ -69,19 +77,32 @@
       <h1 class="font-display text-[2.8rem] lg:text-[3.6rem] font-extrabold leading-[1.1] tracking-tight text-balance">
         The AI trading community building in the open
       </h1>
-      <!-- grouped so they get their own smaller gap instead of the column's gap-6 -->
-      <div class="flex flex-col gap-1">
-        <p class="text-xl lg:text-2xl text-muted-foreground text-pretty font-medium">
-          {#if ALPHAFUND_READY}
-            Try AlphaFund — run your own AI-powered fund.
-          {:else}
-            Coming soon — run your own AI-powered fund.
-          {/if}
-        </p>
-        <p class="mt-3 text-xl lg:text-2xl text-pretty font-bold">Your money deserves more than a chat window.</p>
-        <p class="text-xl lg:text-2xl text-pretty font-bold">Be Your Own Fund Manager.</p>
-        <!-- answers "do I need another AI subscription?" up front -->
-        <p class="mt-2 text-muted-foreground text-pretty">Reuse your Claude or ChatGPT subscription — no extra AI bill.</p>
+      <!--
+        three kinds of thing instead of a paragraph: a chat bubble (the problem, a pun on "chat window"),
+        the big answer, then two scannable fact rows. TODO: placeholder sizes/colours
+      -->
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-col gap-3">
+          <!-- banner: full-width strip, accent bar on the left, fading out to the right. TODO: placeholder colours -->
+          <p
+            class="rounded-r-md border-l-2 border-foreground/60 bg-linear-to-r from-foreground/10 to-transparent px-4 py-2.5 text-lg lg:text-xl font-medium text-foreground/85"
+          >
+            Your money deserves more than a chat window.
+          </p>
+          <p class="text-3xl lg:text-4xl font-bold tracking-tight text-pretty">Be Your Own Fund Manager.</p>
+        </div>
+        <!-- fact rows: short and iconed so they scan, not read -->
+        <ul class="flex flex-col gap-2 text-lg font-medium text-foreground/80">
+          <li class="flex items-center gap-2">
+            <Bot class="size-5 text-foreground" aria-hidden="true" />
+            <span>Run your own AI-powered fund</span>
+          </li>
+          <!-- answers "do I need another AI subscription?" up front -->
+          <li class="flex items-center gap-2">
+            <Plug class="size-5 text-foreground" aria-hidden="true" />
+            <span>Reuse your Claude or ChatGPT subscription — no extra AI bill</span>
+          </li>
+        </ul>
       </div>
 
       <div class="flex flex-wrap gap-4">
