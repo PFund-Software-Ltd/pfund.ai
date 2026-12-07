@@ -11,12 +11,15 @@
   import Terminal from "./Terminal.svelte";
   import ConceptPreview from "./ConceptPreview.svelte";
   import { ALPHAFUND_READY } from "#lib/config.ts";
+  import { LOGOS } from "#lib/logos.ts";
 
   const GITHUB_URL = "https://github.com/PFund-Software-Ltd/AlphaFund";
   const DISCORD_URL = "https://discord.gg/vqpS94tpdp";
   const X_URL = "https://x.com/PFund_AI";
   // TEMP: pre-launch stand-in for GITHUB_URL (the AlphaFund repo is private). Remove once ALPHAFUND_READY.
   const GITHUB_ORG_URL = "https://github.com/PFund-Software-Ltd/";
+  // raw SVG, rendered inline so its currentColor takes the surrounding text colour
+  const HYPERLIQUID_LOGO = LOGOS.find((it) => it.id === "hyperliquid")!.logo;
 </script>
 
 {#snippet pill(href: string, Icon: Component<SvelteHTMLElements["svg"]>, label: string)}
@@ -43,7 +46,25 @@
   >
     <!-- LHS -->
     <div class="flex flex-col gap-6">
-      <img src={alphafundLogo} alt="AlphaFund" class="h-28 w-auto self-start -mb-4" />
+      <!--
+        logo + venue line: Hyperliquid traders decide relevance in ~3s, so their logo shows before the headline.
+        The limit is in Hyperliquid's mint (their logo's droplet colour). TODO: placeholder sizes/colour
+      -->
+      <div class="flex flex-col gap-2">
+        <img src={alphafundLogo} alt="AlphaFund" class="h-28 w-auto self-start" />
+        <!-- grouped: the footnote hangs right under the main line, tighter than the gap to the logo -->
+        <div class="flex flex-col gap-0.5">
+          <p class="flex items-center gap-2 text-2xl font-semibold text-[#97fce4]">
+            <!-- inline wordmark: its currentColor takes the mint, so it reads as part of the highlighted phrase -->
+            <span class="h-[1.7rem] [&>svg]:h-full [&>svg]:w-auto" role="img" aria-label="Hyperliquid"
+              >{@html HYPERLIQUID_LOGO}</span
+            >
+            <span>only for now.</span>
+          </p>
+          <!-- footnote: small and quiet so the line above is what people read -->
+          <p class="text-xs text-foreground">More brokers and exchanges to come…</p>
+        </div>
+      </div>
 
       <h1 class="font-display text-[2.8rem] lg:text-[3.6rem] font-extrabold leading-[1.1] tracking-tight text-balance">
         The AI trading community building in the open
