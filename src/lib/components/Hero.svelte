@@ -12,6 +12,8 @@
   // import Star from "~icons/lucide/star";
   import Terminal from "./Terminal.svelte";
   import ConceptPreview from "./ConceptPreview.svelte";
+  import SubscribeForm from "./SubscribeForm.svelte";
+  import TickerTape from "./TickerTape.svelte";
   import { ALPHAFUND_READY } from "#lib/config.ts";
   import { LOGOS } from "#lib/logos.ts";
 
@@ -37,15 +39,18 @@
   </a>
 {/snippet}
 
-<section class="max-w-380 mx-auto px-4 pb-4 pt-9 lg:pt-18">
+<section class="max-w-380 mx-auto px-4 pb-4 pt-6 lg:pt-12">
   <!--
     always-dark card: tokens use light-dark(), so color-scheme:dark flips them to dark values here.
     bg-muted (not bg-background) so the card still stands out from the page in dark mode.
     TODO: placeholder padding/radius
   -->
-  <div
-    class="scheme-dark bg-muted text-foreground rounded-3xl p-8 lg:p-16 grid gap-12 lg:grid-cols-2 lg:items-center"
-  >
+  <div class="scheme-dark bg-muted text-foreground rounded-3xl overflow-hidden">
+    <!-- live prices as the card's top strip, so ticker + hero read as one block -->
+    <div class="border-b border-foreground/10">
+      <TickerTape />
+    </div>
+  <div class="p-8 lg:p-16 grid gap-12 lg:grid-cols-2 lg:items-center">
     <!-- LHS -->
     <div class="flex flex-col gap-6">
       <!--
@@ -125,7 +130,8 @@
             building alphafund… in development
             <!-- pl-[2ch]: lines up under the text, past the spinner + space -->
             <!-- what's being built, so the logo + headline aren't read as "AlphaFund = a community". TODO: placeholder copy -->
-            <span class="block pl-[2ch] text-muted-foreground"
+            <!-- whitespace-normal: prose wraps instead of scrolling the <pre> sideways -->
+            <span class="block whitespace-normal pl-[2ch] text-muted-foreground"
               >AlphaFund is an app where AI agents help you build and run trading strategies.</span
             >
             <!-- the call to action: links to X (the repo is private pre-launch, a 404 for visitors) -->
@@ -140,6 +146,7 @@
             >
           {/snippet}
         </Terminal>
+        <SubscribeForm source="hero" class="mt-4" />
       {/if}
     </div>
 
@@ -163,5 +170,6 @@
         <p>AlphaFund demo coming soon</p>
       </div>
     {/if}
+  </div>
   </div>
 </section>

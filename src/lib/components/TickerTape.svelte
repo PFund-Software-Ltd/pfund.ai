@@ -34,9 +34,8 @@
   </ul>
 {/snippet}
 
-<section class="max-w-380 mx-auto px-4">
-  <!-- same always-dark surface as the hero card -->
-  <div class="scheme-dark bg-muted flex items-center rounded-2xl font-mono text-sm">
+<!-- a bare strip: it sits inside the hero card (see Hero.svelte), which gives it the dark surface -->
+<div class="flex items-center font-mono text-sm">
     <p class="flex shrink-0 items-center gap-2 py-3 pl-6 pr-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
       <span class="size-1.5 animate-pulse rounded-full" style:background={UP} aria-hidden="true"></span>
       Hyperliquid perps · 24h
@@ -56,8 +55,7 @@
         {@render itemSet()}
       </div>
     </div>
-  </div>
-</section>
+</div>
 
 <style>
   /* fade both edges so prices don't pop in/out at a hard line */

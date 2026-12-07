@@ -6,10 +6,11 @@ export const task = pgTable("task", {
   priority: integer("priority").notNull().default(1),
 });
 
-// landing-page signups, emailed once at launch
-export const waitlist = pgTable("waitlist", {
+// mailing list: people who left their email to follow the build (launch news, progress updates)
+export const subscriber = pgTable("subscriber", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(), // the database itself blocks duplicates
+  source: text("source").notNull(), // where they signed up, e.g. "hero", to see which spots bring people in
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
