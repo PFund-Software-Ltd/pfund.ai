@@ -17,7 +17,9 @@
   // one form instance per spot, so two forms on the same page don't share their state
   const f = $derived(subscribe.for(source));
 
-  const UP = "#97fce4"; // Hyperliquid mint, same as the ticker tape
+  // Hyperliquid mint on dark surfaces (the hero card); a darker teal on light pages, where the mint is unreadable.
+  // light-dark() follows the surrounding color-scheme, so the same form works in both places. TODO: placeholder colours
+  const UP = "light-dark(#0f766e, #97fce4)";
   const DOWN = "#f0718a"; // same red as the ticker tape
 
   let input = $state<HTMLInputElement>();
