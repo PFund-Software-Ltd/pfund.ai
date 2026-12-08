@@ -1,12 +1,18 @@
 <script lang="ts">
   // Scrolling strip of live Hyperliquid prices, right under the hero. TODO: placeholder sizes/speed/colours
-  import { getTickers, type Ticker } from "#lib/hyperliquid.remote.ts";
+  import { onMount } from "svelte";
+  import { getTickers } from "#lib/hyperliquid.remote.ts";
+  import { FALLBACK, type Ticker } from "#lib/hyperliquid.ts";
 
   const SECONDS_PER_ITEM = 3; // keeps the speed constant whatever the number of markets
   const UP = "#97fce4"; // Hyperliquid mint, same as the hero's venue line
   const DOWN = "#f0718a";
 
-  const tickers = await getTickers();
+  // symbols first, prices fetched in the browser: awaiting them here made the server hold the whole page on Hyperliquid
+  let tickers = $state<Ticker[]>(FALLBACK);
+  onMount(async () => {
+    tickers = await getTickers();
+  });
 
   // "47521.0" → "47,521.0": keep Hyperliquid's own decimals, only group the thousands
   const formatPrice = (price: string) => {

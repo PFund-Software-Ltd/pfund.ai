@@ -1,28 +1,13 @@
 // Live Hyperliquid perp prices for the landing-page ticker tape.
 // Fetched on the server (no CORS or rate-limit worries in the browser), and it never throws:
-// a slow or broken API gives the last good result, or a symbols-only fallback, so the page always renders.
+// a slow or broken API gives the last good result, or a symbols-only fallback, so the tape always has something to show.
 import { query } from "$app/server";
+import { FALLBACK, type Ticker } from "#lib/hyperliquid.ts";
 
 const INFO_URL = "https://api.hyperliquid.xyz/info";
 const TOP_N = 20; // markets shown, ranked by 24h volume
 const CACHE_MS = 60_000; // one fetch per minute per server instance, however many visitors
-const TIMEOUT_MS = 2_500; // SSR waits on this, so a hung API must not hold the page
-
-export type Ticker = { symbol: string; price?: string; change?: number };
-
-// used when the API has never answered on this instance: symbols only, no made-up prices
-const FALLBACK: Ticker[] = [
-  "BTC",
-  "ETH",
-  "SOL",
-  "HYPE",
-  "XRP",
-  "DOGE",
-  "SUI",
-  "AVAX",
-  "LINK",
-  "BNB",
-].map((symbol) => ({ symbol }));
+const TIMEOUT_MS = 2_500; // a hung API must not hold the request open
 
 type Meta = { universe: { name: string; isDelisted?: boolean }[] };
 type AssetCtx = { markPx: string; prevDayPx: string; dayNtlVlm: string };
