@@ -6,12 +6,9 @@
   import Discord from "~icons/simple-icons/discord";
   import X from "~icons/simple-icons/x";
   import ChevronRight from "~icons/lucide/chevron-right";
-  import Bot from "~icons/lucide/bot";
-  import Plug from "~icons/lucide/plug";
-  // TEMP: unused while the terminal CTA points to X; restore with the "star on GitHub" link when AlphaFund is public
+  // TEMP: for the terminal's "star on GitHub" link, restore when AlphaFund is public (see the TEMP in the terminal below)
   // import Star from "~icons/lucide/star";
   import Terminal from "./Terminal.svelte";
-  import ConceptPreview from "./ConceptPreview.svelte";
   import ConceptPreviewFlow from "./ConceptPreviewFlow.svelte";
   import SubscribeForm from "./SubscribeForm.svelte";
   import RotatingWord from "./RotatingWord.svelte";
@@ -71,7 +68,6 @@
         <!-- grouped: the footnote hangs right under the main line, tighter than the gap to the logo -->
         <div class="flex flex-col gap-0.5">
           <p class="flex flex-wrap items-center gap-x-2 text-xl sm:text-2xl font-semibold text-[#97fce4]">
-            <!-- TEMP: previous wording: [Hyperliquid] only for now. -->
             <!-- Hyperliquid-only for the next ~2 years, so framed as a focus, not a limitation -->
             <span>Built for</span>
             <!-- inline wordmark: its currentColor takes the mint, so it reads as part of the highlighted phrase -->
@@ -79,36 +75,17 @@
               >{@html HYPERLIQUID_LOGO}</span
             >
           </p>
-          <!-- TEMP: detail, not hero material; move lower on the page (e.g. an FAQ) later
-          <p class="text-xs text-foreground">More brokers and exchanges to come…</p>
-          -->
         </div>
       </div>
 
       <h1 class="font-display text-[2.25rem] sm:text-[2.8rem] lg:text-[3.6rem] font-extrabold leading-[1.1] tracking-tight text-balance">
-        <!-- TEMP: community headline, bring back once AlphaFund is known: The AI trading community building in the open -->
-        <!-- TEMP: previous try: A hedge fund's quant team, on your laptop. -->
+        <!-- once AlphaFund is known, the community headline returns: The AI trading community building in the open -->
         AI Hedge Fund Team on your laptop.
       </h1>
-      <!--
-        three kinds of thing instead of a paragraph: a chat bubble (the problem, a pun on "chat window"),
-        the big answer, then two scannable fact rows. TODO: placeholder sizes/colours
-      -->
+      <!-- subheadline, then the subscription banner. TODO: placeholder sizes/colours -->
       <div class="flex flex-col gap-5">
-        <!-- TEMP: trying a plain subheadline instead of the banner + slogan; restore if it doesn't work
-        <div class="flex flex-col gap-3">
-          <p
-            class="rounded-r-md border-l-2 border-foreground/60 bg-linear-to-r from-foreground/10 to-transparent px-4 py-2.5 text-base sm:text-lg lg:text-xl font-medium text-foreground/85"
-          >
-            Your money deserves more than a chat window.
-          </p>
-          <p class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-pretty">Be Your Own Fund Manager.</p>
-        </div>
-        -->
         <!-- subheadline: says what AlphaFund is in plain words. TODO: placeholder size/colour -->
         <p class="text-lg sm:text-xl lg:text-2xl font-semibold text-foreground text-pretty">
-          <!-- TEMP: previous subheadline: AlphaFund is an app where AI agents help you build and run trading strategies. -->
-          <!-- TEMP: static version: AlphaFund is a team of AI trading agents that research, backtest, trade and monitor your strategies. -->
           <!-- product name in the code font: reads like a package name, fits the Python audience. TODO: placeholder font -->
           <span class="font-mono font-bold">AlphaFund</span>
           is a team of AI trading agents that
@@ -120,29 +97,11 @@
           <br />
           Deterministic, and fully in your control.
         </p>
-        <!-- fact rows: short and iconed so they scan, not read -->
-        <!-- TEMP: list wrapper, both rows commented out below <ul class="flex flex-col gap-2 text-base sm:text-lg font-medium text-foreground/80"> -->
-          <!-- TEMP: repeats the subheadline ("AI agents help you build and run trading strategies"); restore if needed
-          <li class="flex items-center gap-2">
-            <Bot class="size-5 text-foreground" aria-hidden="true" />
-            <span>Run your own AI-powered fund</span>
-          </li>
-          -->
-          <!-- TEMP: moved into the banner style below; restore if needed
-          <li class="flex items-center gap-2">
-            <Plug class="size-5 shrink-0 text-foreground" aria-hidden="true" />
-            <span>Reuse your Claude or ChatGPT subscription — no extra AI bill</span>
-          </li>
-          -->
-        <!-- TEMP: </ul> -->
         <!-- answers "do I need another AI subscription?" up front.
           banner: full-width strip, accent bar on the left, fading out to the right. TODO: placeholder colours -->
         <p
           class="flex items-center gap-2 rounded-r-md border-l-2 border-foreground/60 bg-linear-to-r from-foreground/10 to-transparent px-3 py-1.5"
         >
-          <!-- TEMP: icon removed from the banner; restore if needed
-          <Plug class="size-4 shrink-0 text-foreground" aria-hidden="true" />
-          -->
           <span class="text-base sm:text-lg font-medium text-foreground/85"
             >Reuse your Claude or ChatGPT subscription — no extra AI bill</span
           >
@@ -172,15 +131,10 @@
         <Terminal commands={[]}>
           {#snippet pending()}
             building alphafund… in development
-            <!-- pl-[2ch]: lines up under the text, past the spinner + space -->
-            <!-- what's being built, so the logo + headline aren't read as "AlphaFund = a community". TODO: placeholder copy -->
-            <!-- whitespace-normal: prose wraps instead of scrolling the <pre> sideways -->
-            <!-- TEMP: moved up as the hero subheadline; restore here if that's reverted
-            <span class="block whitespace-normal pl-[2ch] text-muted-foreground"
-              >AlphaFund is an app where AI agents help you build and run trading strategies.</span
-            >
-            -->
-            <!-- the call to action: links to X (the repo is private pre-launch, a 404 for visitors) -->
+            <!-- TEMP: the terminal's call to action. It was "star on GitHub", then pointed to X while the repo is private (a 404
+            for visitors); now off, since the X pill above does the same job and the email form is the main call to action.
+            When AlphaFund is public: bring it back as "star on GitHub" (GITHUB_URL + the Star import at the top).
+            pl-[2ch]: lines up under the text, past the spinner + space
             <span class="block pl-[2ch]"
               ><a
                 href={X_URL}
@@ -190,19 +144,15 @@
                 ><X class="inline size-4 align-[-0.125em] text-primary" aria-hidden="true" /> follow on X for updates</a
               ></span
             >
+            -->
           {/snippet}
         </Terminal>
-        <!-- TEMP: moved up under the subscription banner; restore if needed
-        <SubscribeForm source="hero" class="mt-4" />
-        -->
       {/if}
     </div>
 
     <!-- RHS -->
     {#if !ALPHAFUND_READY}
-      <!-- TEMP: trying the chat-flow version; revert by swapping back
-      <ConceptPreview />
-      -->
+      <!-- pre-launch stand-in for the demo video (the earlier version is ConceptPreviewDeprecated.svelte) -->
       <ConceptPreviewFlow />
     {:else}
       <div class="grid aspect-video place-items-center border">

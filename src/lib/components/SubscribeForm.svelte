@@ -123,20 +123,6 @@
       opacity: 0;
     }
   }
-  /* glow on the email field: a near-white edge (border-foreground, set in the markup) with a matching white halo, so it isn't a dead dark box; brighter while typing.
-    weaker than the button's glow so the button stays the brightest thing. TODO: placeholder strength */
-  /* TEMP: white halo off now that the liquid edge flows round the field; restore if needed
-  .field-glow {
-    box-shadow:
-      0 0 14px -2px color-mix(in oklab, var(--color-foreground) 35%, transparent),
-      0 0 32px -8px color-mix(in oklab, var(--color-foreground) 25%, transparent);
-  }
-  .field-glow:focus-within {
-    box-shadow:
-      0 0 18px 0 color-mix(in oklab, var(--color-foreground) 50%, transparent),
-      0 0 40px -6px color-mix(in oklab, var(--color-foreground) 35%, transparent);
-  }
-  */
   /* liquid edge: a mint streak that keeps flowing round the field's border. TODO: placeholder colour/speed */
   @property --flow {
     syntax: "<angle>";
