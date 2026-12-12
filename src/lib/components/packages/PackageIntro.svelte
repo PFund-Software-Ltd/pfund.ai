@@ -31,7 +31,7 @@
     {href}
     target="_blank"
     rel="noreferrer"
-    class="group flex items-center gap-2.5 rounded-xl border bg-background px-4 py-2 font-mono text-base text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+    class="group flex items-center gap-2.5 rounded-xl border bg-background px-3 py-1.5 font-mono text-sm sm:px-4 sm:py-2 sm:text-base text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
   >
     <Icon class="size-5" aria-hidden="true" />
     {label}
@@ -44,8 +44,9 @@
 {/snippet}
 
 <div class="flex h-full flex-col justify-center gap-6">
-  <!-- links pinned to the card's top-right corner (the tabpanel in PackageShowcase is `relative`) -->
-  <div class="absolute right-4 top-4 flex items-center gap-3 lg:right-6 lg:top-6">
+  <!-- links pinned to the card's top-right corner on desktop (the tabpanel in PackageShowcase is `relative`);
+       on mobile they sit in the flow above the title, since pinned they cover it -->
+  <div class="flex flex-wrap items-center gap-2 sm:gap-3 lg:absolute lg:right-6 lg:top-6">
     {#if website}
       {@render link(website, "Website", Globe)}
     {/if}

@@ -50,7 +50,8 @@
     <div class="border-b border-foreground/10">
       <TickerTape />
     </div>
-  <div class="p-8 lg:p-16 grid gap-12 lg:grid-cols-2 lg:items-center">
+  <!-- grid-cols-1 = minmax(0,1fr): without it the single mobile column grows to its widest line and the card clips it -->
+  <div class="p-5 sm:p-8 lg:p-16 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
     <!-- LHS -->
     <div class="flex flex-col gap-6">
       <!--
@@ -60,16 +61,16 @@
       <div class="flex flex-col gap-2">
         <!-- launch status beside the logo, at the elephant's feet; -ml-4 cancels the image's empty right edge -->
         <div class="flex items-end gap-2">
-          <img src={alphafundLogo} alt="AlphaFund" class="h-28 w-auto" />
+          <img src={alphafundLogo} alt="AlphaFund" class="h-20 sm:h-28 w-auto" />
           {#if !ALPHAFUND_READY}
             <span class="mb-2 -ml-4 animate-pulse text-lg font-medium text-muted-foreground">Coming soon</span>
           {/if}
         </div>
         <!-- grouped: the footnote hangs right under the main line, tighter than the gap to the logo -->
         <div class="flex flex-col gap-0.5">
-          <p class="flex items-center gap-2 text-2xl font-semibold text-[#97fce4]">
+          <p class="flex flex-wrap items-center gap-x-2 text-xl sm:text-2xl font-semibold text-[#97fce4]">
             <!-- inline wordmark: its currentColor takes the mint, so it reads as part of the highlighted phrase -->
-            <span class="h-[1.7rem] [&>svg]:h-full [&>svg]:w-auto" role="img" aria-label="Hyperliquid"
+            <span class="h-[1.4rem] sm:h-[1.7rem] [&>svg]:h-full [&>svg]:w-auto" role="img" aria-label="Hyperliquid"
               >{@html HYPERLIQUID_LOGO}</span
             >
             <span>only for now.</span>
@@ -79,7 +80,7 @@
         </div>
       </div>
 
-      <h1 class="font-display text-[2.8rem] lg:text-[3.6rem] font-extrabold leading-[1.1] tracking-tight text-balance">
+      <h1 class="font-display text-[2.25rem] sm:text-[2.8rem] lg:text-[3.6rem] font-extrabold leading-[1.1] tracking-tight text-balance">
         The AI trading community building in the open
       </h1>
       <!--
@@ -90,21 +91,21 @@
         <div class="flex flex-col gap-3">
           <!-- banner: full-width strip, accent bar on the left, fading out to the right. TODO: placeholder colours -->
           <p
-            class="rounded-r-md border-l-2 border-foreground/60 bg-linear-to-r from-foreground/10 to-transparent px-4 py-2.5 text-lg lg:text-xl font-medium text-foreground/85"
+            class="rounded-r-md border-l-2 border-foreground/60 bg-linear-to-r from-foreground/10 to-transparent px-4 py-2.5 text-base sm:text-lg lg:text-xl font-medium text-foreground/85"
           >
             Your money deserves more than a chat window.
           </p>
-          <p class="text-3xl lg:text-4xl font-bold tracking-tight text-pretty">Be Your Own Fund Manager.</p>
+          <p class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-pretty">Be Your Own Fund Manager.</p>
         </div>
         <!-- fact rows: short and iconed so they scan, not read -->
-        <ul class="flex flex-col gap-2 text-lg font-medium text-foreground/80">
+        <ul class="flex flex-col gap-2 text-base sm:text-lg font-medium text-foreground/80">
           <li class="flex items-center gap-2">
             <Bot class="size-5 text-foreground" aria-hidden="true" />
             <span>Run your own AI-powered fund</span>
           </li>
           <!-- answers "do I need another AI subscription?" up front -->
           <li class="flex items-center gap-2">
-            <Plug class="size-5 text-foreground" aria-hidden="true" />
+            <Plug class="size-5 shrink-0 text-foreground" aria-hidden="true" />
             <span>Reuse your Claude or ChatGPT subscription — no extra AI bill</span>
           </li>
         </ul>

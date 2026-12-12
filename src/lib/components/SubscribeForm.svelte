@@ -56,7 +56,8 @@
     >
     <input {...f.fields.source.as("hidden", source)} />
     <!-- a bordered field with a mail icon, so it reads as an input and not another pill. -->
-    <div class="flex gap-2">
+    <!-- stacks below sm: side by side, the email field gets squeezed to a few characters on phones -->
+    <div class="flex flex-col gap-2 sm:flex-row">
       <div
         class="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-foreground/30 bg-foreground/5 px-5 focus-within:border-foreground/60"
       >
