@@ -21,6 +21,8 @@
   // light-dark() follows the surrounding color-scheme, so the same form works in both places. TODO: placeholder colours
   const UP = "light-dark(#0f766e, #97fce4)";
   const DOWN = "#f0718a"; // same red as the ticker tape
+  // text on the UP-coloured button: near-black on the mint, white on the darker teal. TODO: placeholder colours
+  const UP_TEXT = "light-dark(#ffffff, #04211c)";
 
   let input = $state<HTMLInputElement>();
 
@@ -59,7 +61,8 @@
     <!-- stacks below sm: side by side, the email field gets squeezed to a few characters on phones -->
     <div class="flex flex-col gap-2 sm:flex-row">
       <div
-        class="flex min-w-0 flex-1 items-center gap-3 rounded-full border border-foreground/30 bg-foreground/5 px-5 focus-within:border-foreground/60"
+        class="field-glow relative flex min-w-0 flex-1 items-center gap-3 rounded-full border border-foreground/30 bg-foreground/5 px-5 transition-[box-shadow,border-color] focus-within:border-foreground/60"
+        style:--up={UP}
       >
         <Mail class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div class="relative flex min-w-0 flex-1 items-center">
@@ -77,11 +80,19 @@
           <span class="caret" aria-hidden="true"></span>
         </div>
       </div>
+      <!-- sweep: a light band slides across every few seconds to draw the eye (see .sweep below);
+        the arrow nudges right on hover. TODO: placeholder colours/timing -->
       <button
         disabled={f.pending > 0}
-        class="shrink-0 rounded-full bg-foreground px-5 py-3 font-medium text-background hover:bg-foreground/85 disabled:opacity-50"
+        class="sweep group relative shrink-0 overflow-hidden rounded-full px-4 py-3 transition-[filter,scale,box-shadow] hover:scale-105 hover:brightness-110 disabled:opacity-50"
+        style:--up={UP}
+        style:background-color={UP}
+        style:color={UP_TEXT}
       >
-        {f.pending > 0 ? "Sending…" : "Keep me posted"}
+        <span class="flex items-center justify-center gap-1.5 font-bold">
+          {f.pending > 0 ? "Sending…" : "Join"}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </span>
       </button>
     </div>
     {#each f.fields.email.issues() ?? [] as issue (issue.message)}
@@ -112,9 +123,92 @@
       opacity: 0;
     }
   }
+  /* glow on the email field: a near-white edge (border-foreground, set in the markup) with a matching white halo, so it isn't a dead dark box; brighter while typing.
+    weaker than the button's glow so the button stays the brightest thing. TODO: placeholder strength */
+  /* TEMP: white halo off now that the liquid edge flows round the field; restore if needed
+  .field-glow {
+    box-shadow:
+      0 0 14px -2px color-mix(in oklab, var(--color-foreground) 35%, transparent),
+      0 0 32px -8px color-mix(in oklab, var(--color-foreground) 25%, transparent);
+  }
+  .field-glow:focus-within {
+    box-shadow:
+      0 0 18px 0 color-mix(in oklab, var(--color-foreground) 50%, transparent),
+      0 0 40px -6px color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  }
+  */
+  /* liquid edge: a mint streak that keeps flowing round the field's border. TODO: placeholder colour/speed */
+  @property --flow {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+  .field-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px; /* sits on top of the 1px border */
+    border-radius: inherit;
+    padding: 2px; /* the streak's thickness */
+    background: conic-gradient(
+      from var(--flow),
+      transparent 0% 60%,
+      color-mix(in oklab, var(--up) 60%, transparent) 75%,
+      var(--up) 88%,
+      white 92%,
+      transparent 100%
+    );
+    /* keep only the ring: cut the inside (content-box) out of the full box */
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    filter: drop-shadow(0 0 6px var(--up));
+    animation: flow 4s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes flow {
+    to {
+      --flow: 360deg;
+    }
+  }
+  /* glow: the button lights up its surroundings in its own colour, stronger on hover. TODO: placeholder strength */
+  .sweep {
+    box-shadow:
+      0 0 18px -2px color-mix(in oklab, var(--up) 60%, transparent),
+      0 0 42px -8px color-mix(in oklab, var(--up) 45%, transparent);
+  }
+  .sweep:hover {
+    box-shadow:
+      0 0 24px 0 color-mix(in oklab, var(--up) 75%, transparent),
+      0 0 60px -6px color-mix(in oklab, var(--up) 55%, transparent);
+  }
+  .sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* white shine across the mint button. TODO: placeholder colour */
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.85) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: sweep 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* sweeps in the first ~third, then rests, so it isn't constantly moving */
+  @keyframes sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    35%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .caret {
+    .caret,
+    .sweep::after,
+    .field-glow::before {
       animation: none;
+    }
+    .sweep::after {
+      display: none;
     }
   }
 </style>
