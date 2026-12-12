@@ -2,6 +2,7 @@
   import type { Component } from "svelte";
   import type { SvelteHTMLElements } from "svelte/elements";
   import alphafundLogo from "#lib/assets/logos/alphafund.svg";
+  import pythonLogo from "#lib/assets/logos/python.svg";
   import Github from "~icons/simple-icons/github";
   import Discord from "~icons/simple-icons/discord";
   import X from "~icons/simple-icons/x";
@@ -92,7 +93,12 @@
           <!-- forced break: the rotating verb starts its own line -->
           <br />
           <RotatingWord words={["research", "backtest", "trade", "monitor"]} class="text-[#97fce4]" />
-          your strategies.
+          your strategies, all in
+          <!-- official two-colour logo before the word (alt="": the word already says it); nowrap keeps logo + word
+            together; align nudges it onto the text baseline -->
+          <span class="whitespace-nowrap"
+            ><img src={pythonLogo} alt="" class="mr-1 inline size-[0.9em] align-[-0.1em]" />Python.</span
+          >
           <!-- forced break: the control line stands on its own -->
           <br />
           Deterministic, and fully in your control.
